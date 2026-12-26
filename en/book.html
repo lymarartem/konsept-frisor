@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Book a time — Messing &amp; Mose</title>
+  <meta name="description" content="Appointment booking at the fictional salon Messing &amp; Mose.">
+  <link rel="alternate" hreflang="nb" href="../bestill-time.html">
+  <link rel="alternate" hreflang="en" href="book.html">
+  <link rel="stylesheet" href="../css/styles.css">
+  <script src="../js/main.js" defer></script>
+  <script src="../js/booking.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#innhold">Skip to content</a>
+
+  <div class="topp">
+  <header class="topp-hoved">
+    <a class="merke" href="index.html">Messing &amp; Mose</a>
+    <button class="menyknapp" type="button" aria-expanded="false" aria-controls="hovedmeny" hidden><span class="burger" aria-hidden="true"></span>Menu</button>
+    <nav id="hovedmeny" aria-label="Main menu">
+      <ul class="meny">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="book.html" aria-current="page">Book a time</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+  <nav class="sprak" aria-label="Språk / Language">
+    <a href="../bestill-time.html" hreflang="nb" lang="nb" aria-label="NO — norsk">NO</a>
+    <span aria-current="true">EN</span>
+  </nav>
+  </div>
+
+  <main id="innhold" tabindex="-1">
+    <section class="seksjon">
+      <p class="stikktittel">Set aside a moment</p>
+      <h1>Book a time</h1>
+      <p class="ingress">Choose a service, hairdresser and time.</p>
+      <p>This form is a demo: nothing is sent or stored. All fields are required.</p>
+      <noscript><p>Turn on JavaScript to try the form.</p></noscript>
+
+      <form class="skjema" data-demo data-booking>
+        <label for="tjeneste">Service</label>
+        <select id="tjeneste" required aria-describedby="tjeneste-feil">
+          <option value="">Choose a service</option>
+          <optgroup label="Cuts">
+            <option>Scissor cut</option>
+            <option>Clipper cut</option>
+            <option>Long hair</option>
+          </optgroup>
+          <optgroup label="Beard and shaving">
+            <option>Beard trim</option>
+            <option>Razor shave</option>
+            <option>Cut and beard</option>
+          </optgroup>
+          <optgroup label="Colour">
+            <option>Full colour</option>
+            <option>Highlights</option>
+            <option>Toner</option>
+          </optgroup>
+          <optgroup label="Care">
+            <option>Wash and blow-dry</option>
+            <option>Hair treatment</option>
+          </optgroup>
+        </select>
+        <p class="feil" id="tjeneste-feil"></p>
+
+        <label for="frisor">Hairdresser</label>
+        <select id="frisor" required aria-describedby="frisor-feil">
+          <option>Anyone</option>
+          <option>Signe</option>
+          <option>Eirik</option>
+          <option>Nora</option>
+        </select>
+        <p class="feil" id="frisor-feil"></p>
+
+        <label for="dato">Date</label>
+        <input id="dato" type="date" required aria-describedby="dato-feil">
+        <p class="feil" id="dato-feil"></p>
+
+        <label for="tid">Time</label>
+        <input id="tid" type="time" required aria-describedby="tid-feil">
+        <p class="feil" id="tid-feil"></p>
+
+        <label for="kundenavn">Name</label>
+        <input id="kundenavn" type="text" autocomplete="name" required aria-describedby="kundenavn-feil">
+        <p class="feil" id="kundenavn-feil"></p>
+
+        <label for="telefon">Phone</label>
+        <p class="hjelp" id="telefon-hjelp">Norwegian number with 8 digits.</p>
+        <input id="telefon" type="tel" autocomplete="tel" required aria-describedby="telefon-hjelp telefon-feil">
+        <p class="feil" id="telefon-feil"></p>
+
+        <label class="samtykke" for="samtykke">
+          <input id="samtykke" type="checkbox" required aria-describedby="samtykke-feil">
+          <span>I consent to these details being used for this demo booking.</span>
+        </label>
+        <p class="feil" id="samtykke-feil"></p>
+
+        <button class="knapp" type="submit" disabled>Book a time</button>
+        <p role="status" data-demo-svar></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="bunn">
+    <p>Messing &amp; Mose · <span data-arstall>2026</span></p>
+    <p class="merknad">Concept — fictional brand, made by Artem Lymar</p>
+  </footer>
+</body>
+</html>

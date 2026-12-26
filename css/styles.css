@@ -102,10 +102,50 @@ a:hover {
 .topp {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 32px;
+  border-bottom: 1px solid var(--messing);
+}
+
+.topp-hoved {
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
   gap: 0.75rem 2rem;
-  border-bottom: 1px solid var(--messing);
+  min-width: 0;
+}
+
+/* Språkvelger NO/EN */
+.sprak {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.sprak a,
+.sprak span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+}
+
+.sprak span {
+  border-color: var(--messing);
+  color: var(--gronn-dyp);
+}
+
+.sprak a:hover {
+  background: var(--papir);
+}
+
+.sprak a:active {
+  transform: translateY(1px);
 }
 
 .merke {

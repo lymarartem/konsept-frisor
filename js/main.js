@@ -30,7 +30,10 @@ function settOppDemoSkjema(dokument) {
   skjema.addEventListener("submit", (hendelse) => {
     hendelse.preventDefault();
     skjema.reset();
-    svar.textContent = "Dette er en demo – spørsmålet ble ikke sendt.";
+    svar.textContent =
+      dokument.documentElement?.lang === "en"
+        ? "This is a demo – your question was not sent."
+        : "Dette er en demo – spørsmålet ble ikke sendt.";
   });
 }
 
