@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'">
+  <title>Bestill time – demo</title>
+  <link rel="stylesheet" href="css/bestill.css">
+</head>
+<body>
+  <main>
+    <div id="language" class="language" role="group" aria-label="Språk">
+      <button type="button" data-lang="no" lang="nb" aria-pressed="true">NO</button>
+      <button type="button" data-lang="en" lang="en" aria-pressed="false">EN</button>
+    </div>
+
+    <h1 data-text="heading">Bestill time</h1>
+    <p data-text="intro">Dette er en demo. Ingen bestilling blir sendt. Alle feltene må fylles ut.</p>
+    <noscript><p>Skjemaet krever JavaScript. / This form requires JavaScript.</p></noscript>
+
+    <div id="error-summary" class="summary" tabindex="-1" aria-labelledby="error-title" role="group" hidden>
+      <h2 id="error-title" data-text="errorSummary">Rett opp disse feilene:</h2>
+      <ul id="error-list"></ul>
+    </div>
+
+    <!-- У полей намеренно нет name: даже обычная отправка не передала бы данные. -->
+    <form id="booking" novalidate autocomplete="off">
+      <label for="service" data-text="service">Tjeneste</label>
+      <select id="service" required aria-describedby="service-error"></select>
+      <p id="service-error" class="error"></p>
+
+      <label for="master" data-text="master">Frisør</label>
+      <select id="master" required aria-describedby="master-error"></select>
+      <p id="master-error" class="error"></p>
+
+      <label for="date" data-text="date">Dato</label>
+      <input id="date" type="date" required aria-describedby="date-error">
+      <p id="date-error" class="error"></p>
+
+      <label for="time" data-text="time">Klokkeslett</label>
+      <select id="time" required aria-describedby="time-error"></select>
+      <p id="time-error" class="error"></p>
+
+      <label for="name" data-text="name">Navn</label>
+      <input id="name" type="text" required autocomplete="off" aria-describedby="name-error">
+      <p id="name-error" class="error"></p>
+
+      <label for="phone" data-text="phone">Telefon</label>
+      <input id="phone" type="tel" inputmode="tel" required autocomplete="off" aria-describedby="phone-error">
+      <p id="phone-error" class="error"></p>
+
+      <button id="submit" type="submit" data-text="submit" disabled>Bestill time</button>
+    </form>
+
+    <p id="status" class="status" role="status"></p>
+  </main>
+
+  <script src="js/bestill-data.js"></script>
+  <script src="js/bestill-validate.js"></script>
+  <script src="js/bestill.js"></script>
+</body>
+</html>
