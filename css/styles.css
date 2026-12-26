@@ -136,7 +136,7 @@ a:hover {
 }
 
 .sprak span {
-  border-color: var(--messing);
+  border-color: var(--messing-tekst);
   color: var(--gronn-dyp);
 }
 
@@ -171,7 +171,7 @@ a:hover {
 
 .meny a:hover,
 .meny a[aria-current="page"] {
-  text-decoration-color: var(--messing);
+  text-decoration-color: var(--messing-tekst);
   text-decoration-thickness: 2px;
 }
 
