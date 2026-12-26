@@ -12,6 +12,7 @@
   --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", P052, Georgia, serif;
   --luft: clamp(3.5rem, 10vw, 8rem);
   --marg: clamp(1.25rem, 5vw, 4rem);
+  --radius: 4px;
 }
 
 *,
@@ -134,6 +135,69 @@ a:hover {
   text-decoration-thickness: 2px;
 }
 
+/* Menyknapp: vises bare når skriptet har fjernet hidden, ellers står menyen åpen */
+.menyknapp {
+  display: inline-flex;
+  align-items: center;
+  align-self: center;
+  gap: 8px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid var(--messing);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--gronn-dyp);
+  font: inherit;
+  cursor: pointer;
+}
+
+.menyknapp[hidden] {
+  display: none;
+}
+
+.menyknapp:hover,
+.menyknapp[aria-expanded="true"] {
+  background: var(--papir);
+}
+
+.menyknapp:active {
+  transform: translateY(1px);
+}
+
+.burger {
+  width: 16px;
+  height: 12px;
+  border-block: 2px solid currentColor;
+  background: linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat;
+}
+
+@media (max-width: 47.99rem) {
+  .menyknapp:not([hidden])[aria-expanded="false"] + nav {
+    display: none;
+  }
+
+  .menyknapp:not([hidden]) + nav {
+    width: 100%;
+  }
+
+  .menyknapp:not([hidden]) + nav .meny {
+    flex-direction: column;
+  }
+
+  .menyknapp:not([hidden]) + nav a {
+    display: block;
+    padding: 8px 0;
+    min-height: 44px;
+  }
+}
+
+@media (min-width: 48rem) {
+  .menyknapp {
+    display: none;
+  }
+}
+
 .bunn {
   padding-block: 3rem;
   background: var(--gronn-dyp);
@@ -220,6 +284,114 @@ a:hover {
   letter-spacing: 0.15em;
 }
 
+/* På mobil: buen står etter teksten og tar høyst 55 % av skjermhøyden (bredde = 3/4 av høyden) */
+.delt > .foto {
+  width: min(100%, 24rem, 41.25vh);
+  width: min(100%, 24rem, 41.25svh);
+}
+
+/* Kort på forsiden */
+.kort-rad {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  margin: 32px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kort {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 24px;
+  border: 1px solid var(--messing);
+  border-radius: var(--radius);
+  background: var(--papir);
+}
+
+.kort p {
+  flex-grow: 1;
+  margin-bottom: 16px;
+}
+
+.kort-lenke {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.kort-lenke:active {
+  transform: translateY(1px);
+}
+
+.frisor {
+  flex-direction: row;
+  align-items: center;
+  gap: 24px;
+}
+
+.frisor h3 {
+  margin: 0;
+}
+
+.portrett {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 96px;
+  aspect-ratio: 3 / 4;
+  border: 1px solid var(--messing);
+  border-radius: 999px 999px 0 0;
+  background: var(--krem);
+  color: var(--messing-tekst);
+  font-size: 0.875rem;
+}
+
+/* Slik finner du oss */
+.finn {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px;
+  margin-top: 32px;
+}
+
+/* Kartskisse tegnet med CSS: to «gater» over et rutenett */
+.kart {
+  display: grid;
+  place-items: center;
+  min-height: 16rem;
+  border: 1px solid var(--messing);
+  border-radius: var(--radius);
+  background:
+    linear-gradient(64deg, transparent 48%, var(--messing) 48% 52%, transparent 52%),
+    linear-gradient(var(--krem), var(--krem)) 0 68% / 100% 16px no-repeat,
+    repeating-linear-gradient(0deg, transparent 0 47px, var(--krem) 47px 49px),
+    repeating-linear-gradient(90deg, transparent 0 47px, var(--krem) 47px 49px),
+    var(--papir);
+}
+
+.kart span {
+  padding: 8px 16px;
+  border-radius: var(--radius);
+  background: var(--papir);
+  color: var(--messing-tekst);
+}
+
+.info {
+  margin: 0;
+}
+
+.info dt {
+  color: var(--messing-tekst);
+  font-style: italic;
+}
+
+.info dd {
+  margin: 0 0 24px;
+  font-size: 1.25rem;
+}
+
 .liste {
   margin: 2rem 0 0;
   padding: 0;
@@ -269,6 +441,29 @@ a:hover {
 @media (min-width: 48rem) {
   .delt {
     grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  }
+
+  .delt > .foto {
+    width: 100%;
+  }
+
+  .kort-rad {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .frisor {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .portrett {
+    width: 100%;
+    max-width: 12rem;
+  }
+
+  .finn {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    align-items: center;
   }
 
   .gruppe {
