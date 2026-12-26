@@ -192,7 +192,11 @@ a:hover {
   background: var(--gronn);
   color: var(--papir);
   text-decoration: none;
-  transition: background-color 0.2s;
+  transition: transform 0.2s;
+}
+
+.knapp:active {
+  transform: translateY(1px);
 }
 
 .knapp:hover {
@@ -231,9 +235,45 @@ a:hover {
   margin: 0;
 }
 
+/* Tjenestelisten */
+.gruppe {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: 48px;
+  margin-top: 80px;
+}
+
+.gruppe h2 {
+  font-size: clamp(1.75rem, 5vw, 2.5rem);
+}
+
+.gruppe .liste {
+  margin: 0;
+}
+
+.tjeneste h3 {
+  margin-bottom: 8px;
+  font-size: 1.25rem;
+}
+
+.liste .detaljer {
+  margin-top: 8px;
+  color: var(--messing-tekst);
+  font-size: 1rem;
+}
+
+.avslutning {
+  margin: 48px 0 0;
+}
+
 @media (min-width: 48rem) {
   .delt {
     grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  }
+
+  .gruppe {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    align-items: start;
   }
 }
 
