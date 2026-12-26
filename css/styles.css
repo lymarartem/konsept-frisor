@@ -438,6 +438,44 @@ a:hover {
   margin: 48px 0 0;
 }
 
+/* Spørsmålsskjema (demo) */
+.skjema {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  max-width: 36rem;
+  margin-top: 32px;
+}
+
+.skjema input,
+.skjema textarea {
+  width: 100%;
+  min-height: 48px;
+  margin-bottom: 16px;
+  padding: 8px 16px;
+  border: 1px solid var(--messing-tekst);
+  border-radius: var(--radius);
+  background: var(--papir);
+  color: var(--blekk);
+  font: inherit;
+}
+
+.skjema textarea {
+  resize: vertical;
+}
+
+.skjema .knapp {
+  justify-self: start;
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+}
+
+.skjema .knapp:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
 @media (min-width: 48rem) {
   .delt {
     grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
