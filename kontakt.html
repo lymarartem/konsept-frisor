@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Kontakt — Messing &amp; Mose</title>
-  <meta name="description" content="Kontaktside for den fiktive salongen Messing &amp; Mose.">
+  <meta name="description" content="Kontakt den fiktive salongen Messing &amp; Mose: adresse, telefon, e-post, åpningstider og kart.">
   <link rel="stylesheet" href="css/styles.css">
   <script src="js/main.js" defer></script>
 </head>
@@ -25,14 +25,48 @@
   </header>
 
   <main id="innhold" tabindex="-1">
-    <section class="seksjon delt">
-      <div>
-        <p class="stikktittel">Kom innom</p>
-        <h1>Kontakt</h1>
-        <p class="ingress">Adresse, telefon og åpningstider kommer senere.</p>
-        <p><a href="bestill-time.html">Til timebestilling</a></p>
+    <section class="seksjon">
+      <p class="stikktittel">Kom innom</p>
+      <h1>Kontakt</h1>
+      <p class="ingress">Her finner du Messing &amp; Mose, en liten frisørsalong med god tid.</p>
+      <p><a class="knapp" href="bestill-time.html">Bestill time</a></p>
+    </section>
+
+    <section class="seksjon" aria-labelledby="finn-oss">
+      <h2 id="finn-oss">Slik finner du oss</h2>
+      <div class="finn">
+        <div class="kart" role="img" aria-label="Plassholder for kart">
+          <span>[KART]</span>
+        </div>
+        <dl class="info">
+          <dt>Adresse</dt>
+          <dd>[ADRESSE]</dd>
+          <dt>Telefon</dt>
+          <dd>[TELEFON]</dd>
+          <dt>E-post</dt>
+          <dd>[E-POST]</dd>
+          <dt>Åpningstider</dt>
+          <dd>[ÅPNINGSTIDER]</dd>
+          <dt>Sosiale medier</dt>
+          <dd>Instagram: [INSTAGRAM-LENKE]</dd>
+          <dd>Facebook: [FACEBOOK-LENKE]</dd>
+        </dl>
       </div>
-      <div class="foto">[FOTO]</div>
+    </section>
+
+    <section class="seksjon" aria-labelledby="sporsmal">
+      <h2 id="sporsmal">Still et spørsmål</h2>
+      <p>Skjemaet er en demo: ingenting blir sendt eller lagret.</p>
+      <form class="skjema" data-demo>
+        <label for="navn">Navn</label>
+        <input id="navn" type="text" autocomplete="name" required>
+        <label for="epost">E-post</label>
+        <input id="epost" type="email" autocomplete="email" required>
+        <label for="melding">Spørsmål</label>
+        <textarea id="melding" rows="5" required></textarea>
+        <button class="knapp" type="submit" disabled>Prøv skjemaet</button>
+        <p role="status" data-demo-svar></p>
+      </form>
     </section>
   </main>
 

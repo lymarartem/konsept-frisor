@@ -19,8 +19,23 @@ function settOppMeny(dokument) {
   });
 }
 
+// Demoskjema: sender ingenting. Knappen er av til skriptet kan stoppe innsendingen.
+function settOppDemoSkjema(dokument) {
+  const skjema = dokument.querySelector("form[data-demo]");
+  if (!skjema) return;
+  const svar = skjema.querySelector("[data-demo-svar]");
+
+  skjema.querySelector("[type=submit]").disabled = false;
+  skjema.addEventListener("submit", (hendelse) => {
+    hendelse.preventDefault();
+    skjema.reset();
+    svar.textContent = "Dette er en demo – spørsmålet ble ikke sendt.";
+  });
+}
+
 if (typeof document !== "undefined") {
   settArstall(document, new Date());
   settOppMeny(document);
+  settOppDemoSkjema(document);
 }
-if (typeof module !== "undefined") module.exports = { settArstall, settOppMeny };
+if (typeof module !== "undefined") module.exports = { settArstall, settOppMeny, settOppDemoSkjema };
