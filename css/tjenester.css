@@ -1,0 +1,55 @@
+body {
+  margin: 0;
+  background: #f6f0e1;
+  color: #1f3a2e;
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.5;
+}
+
+main {
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 1.5rem 1rem;
+}
+
+#languages {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+button {
+  min-width: 3rem;
+  min-height: 2.75rem;
+  border: 1px solid #1f3a2e;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+button[aria-pressed="true"] {
+  background: #1f3a2e;
+  color: #f6f0e1;
+}
+
+h2 {
+  border-bottom: 2px solid #a8843f;
+}
+
+ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+h3,
+.service p {
+  margin: 0 0 0.25rem;
+}
+
+.duration {
+  font-style: italic;
+}
