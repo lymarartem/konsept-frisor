@@ -448,7 +448,9 @@ a:hover {
 }
 
 .skjema input,
+.skjema select,
 .skjema textarea {
+  min-width: 0;
   width: 100%;
   min-height: 48px;
   margin-bottom: 16px;
@@ -474,6 +476,55 @@ a:hover {
 .skjema .knapp:disabled {
   opacity: 0.6;
   cursor: default;
+}
+
+/* Bestillingsskjema: hjelpetekst, samtykke og feilmeldinger */
+.skjema .hjelp,
+.skjema .feil {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.skjema .hjelp {
+  color: var(--messing-tekst);
+}
+
+/* Meldingen trekkes opp mot feltet den hører til */
+.skjema .feil:not(:empty) {
+  margin: -8px 0 16px;
+  padding-left: 8px;
+  border-left: 4px solid var(--gronn-dyp);
+  color: var(--gronn-dyp);
+  font-weight: 700;
+}
+
+.skjema [aria-invalid="true"] {
+  border: 2px solid var(--gronn-dyp);
+}
+
+.samtykke {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  min-height: 44px;
+  margin-bottom: 16px;
+}
+
+.skjema .samtykke input {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  min-height: 0;
+  margin: 4px 0 0;
+  accent-color: var(--gronn);
+}
+
+.skjema .samtykke input[aria-invalid="true"] {
+  outline: 2px solid var(--gronn-dyp);
+}
+
+.skjema .samtykke input:focus-visible {
+  outline: 3px solid var(--gronn);
 }
 
 @media (min-width: 48rem) {
