@@ -1,0 +1,254 @@
+/* Messing & Mose: lys, varm, redaksjonell. Mobile-first. */
+
+:root {
+  --krem: #f4eee1;
+  --papir: #fbf8f0;
+  --gronn: #1f4a37;
+  --gronn-dyp: #143326;
+  --messing: #a8853b;
+  --messing-tekst: #6f561d; /* mørkere messing, lesbar på krem */
+  --blekk: #22271f;
+
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", P052, Georgia, serif;
+  --luft: clamp(3.5rem, 10vw, 8rem);
+  --marg: clamp(1.25rem, 5vw, 4rem);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--krem);
+  color: var(--blekk);
+  font-family: var(--serif);
+  font-size: 1.125rem;
+  line-height: 1.65;
+  overflow-wrap: break-word;
+}
+
+h1,
+h2,
+h3 {
+  color: var(--gronn-dyp);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+h1 {
+  margin: 0 0 1.5rem;
+  font-size: clamp(2.75rem, 12vw, 7rem);
+}
+
+h2 {
+  margin: 0 0 1rem;
+  font-size: clamp(1.9rem, 6vw, 3.25rem);
+}
+
+h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.5rem;
+}
+
+p {
+  margin: 0 0 1.25rem;
+  max-width: 36rem;
+}
+
+a {
+  color: var(--gronn);
+  text-underline-offset: 0.25em;
+  text-decoration-color: var(--messing);
+}
+
+a:hover {
+  color: var(--messing-tekst);
+}
+
+:focus-visible {
+  outline: 3px solid var(--gronn);
+  outline-offset: 4px;
+}
+
+.skip-link {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 10;
+  padding: 0.75rem 1rem;
+  background: var(--gronn-dyp);
+  color: var(--papir);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  color: var(--papir);
+  transform: translateY(0);
+}
+
+/* Topp og bunn */
+
+.topp,
+.bunn {
+  padding: 1.5rem var(--marg);
+}
+
+.topp {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+  border-bottom: 1px solid var(--messing);
+}
+
+.merke {
+  font-size: 1.6rem;
+  font-style: italic;
+  text-decoration: none;
+}
+
+.meny {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.meny a {
+  display: inline-block;
+  padding: 0.5rem 0;
+  text-decoration-color: transparent;
+}
+
+.meny a:hover,
+.meny a[aria-current="page"] {
+  text-decoration-color: var(--messing);
+  text-decoration-thickness: 2px;
+}
+
+.bunn {
+  padding-block: 3rem;
+  background: var(--gronn-dyp);
+  color: var(--papir);
+}
+
+.bunn a {
+  color: var(--papir);
+}
+
+.bunn :focus-visible {
+  outline-color: var(--papir);
+}
+
+.merknad {
+  margin: 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--messing);
+}
+
+/* Innhold */
+
+.seksjon {
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: var(--luft) var(--marg);
+}
+
+.seksjon + .seksjon {
+  border-top: 1px solid var(--messing);
+}
+
+.delt {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 3rem;
+  align-items: end;
+}
+
+.stikktittel {
+  margin-bottom: 1rem;
+  color: var(--messing-tekst);
+  font-style: italic;
+  font-size: 1.25rem;
+}
+
+.ingress {
+  font-size: 1.35rem;
+  line-height: 1.5;
+}
+
+.knapp {
+  display: inline-block;
+  padding: 0.85rem 1.75rem;
+  border-radius: 999px;
+  background: var(--gronn);
+  color: var(--papir);
+  text-decoration: none;
+  transition: background-color 0.2s;
+}
+
+.knapp:hover {
+  background: var(--gronn-dyp);
+  color: var(--papir);
+}
+
+/* Bueformet speil som står der bildet skal inn */
+.foto {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  max-width: 24rem;
+  aspect-ratio: 3 / 4;
+  margin: 0 auto;
+  border: 1px solid var(--messing);
+  border-radius: 999px 999px 0 0;
+  background: var(--papir);
+  box-shadow: inset 0 0 0 0.75rem var(--krem), inset 0 0 0 calc(0.75rem + 1px) var(--messing);
+  color: var(--messing-tekst);
+  letter-spacing: 0.15em;
+}
+
+.liste {
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.liste li {
+  padding: 1.75rem 0;
+  border-top: 1px solid var(--messing);
+}
+
+.liste p {
+  margin: 0;
+}
+
+@media (min-width: 48rem) {
+  .delt {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
