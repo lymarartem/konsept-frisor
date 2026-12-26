@@ -1,0 +1,90 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  line-height: 1.55;
+  color: #23201d;
+  background: #f7f3ee;
+  overflow-wrap: break-word;
+}
+
+.concept {
+  margin: 0;
+  padding: 0.6rem 1rem;
+  text-align: center;
+  font-weight: 600;
+  background: #ffe28a;
+}
+
+.top, main, footer {
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.top, nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+}
+
+.top { justify-content: space-between; }
+.brand { font-weight: 700; font-size: 1.2rem; text-decoration: none; }
+a { color: inherit; }
+nav a[aria-current="page"] { font-weight: 700; }
+
+.lang button {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 1px solid #23201d;
+  cursor: pointer;
+}
+
+.lang button[aria-pressed="true"] { background: #23201d; color: #fff; }
+
+.columns, .routes { display: grid; gap: 1rem; }
+
+dt { font-weight: 700; }
+dd { margin: 0 0 0.75rem; }
+.note { font-size: 0.9rem; }
+
+.photo {
+  display: grid;
+  place-items: center;
+  min-height: 12rem;
+  background: #d9cfc3;
+}
+
+.map {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr 1fr;
+  gap: 0.5rem;
+  min-height: 11rem;
+  margin: 1rem 0;
+  padding: 0.5rem;
+  font-size: 0.75rem;
+  text-align: center;
+  background: repeating-linear-gradient(45deg, #e6ded3 0 1rem, #efe9e0 1rem 2rem);
+}
+
+.map span {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  padding: 0.25rem;
+}
+
+.park { background: #b9cfa8; }
+.district { background: #23201d; color: #fff; font-size: 1.1rem; }
+
+.routes { padding: 0; list-style: none; }
+.routes li { padding: 0 1rem; background: #fff; }
+
+@media (min-width: 40rem) {
+  .columns, .routes { grid-template-columns: 1fr 1fr; }
+}
