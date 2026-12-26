@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Frisørsalong — Messing &amp; Mose</title>
-  <meta name="description" content="Konsept for en fiktiv frisørsalong.">
+  <meta name="description" content="Messing &amp; Mose, en fiktiv frisørsalong: klipp, farge og stell, frisørene og hvordan du finner oss.">
   <link rel="stylesheet" href="css/styles.css">
   <script src="js/main.js" defer></script>
 </head>
@@ -13,7 +13,8 @@
 
   <header class="topp">
     <a class="merke" href="index.html">Messing &amp; Mose</a>
-    <nav aria-label="Hovedmeny">
+    <button class="menyknapp" type="button" aria-expanded="false" aria-controls="hovedmeny" hidden><span class="burger" aria-hidden="true"></span>Meny</button>
+    <nav id="hovedmeny" aria-label="Hovedmeny">
       <ul class="meny">
         <li><a href="index.html" aria-current="page">Hjem</a></li>
         <li><a href="tjenester.html">Tjenester</a></li>
@@ -33,10 +34,60 @@
       </div>
       <div class="foto">[FOTO]</div>
     </section>
-    <section class="seksjon">
-      <h2>Klipp, farge og stell</h2>
+    <section class="seksjon" aria-labelledby="forside-tjenester">
+      <h2 id="forside-tjenester">Klipp, farge og stell</h2>
       <p>Vi begynner alltid med en samtale om hva håret ditt trenger.</p>
-      <p><a href="tjenester.html">Se alle tjenester</a></p>
+      <ul class="kort-rad">
+        <li class="kort">
+          <h3>Klipp</h3>
+          <p>Saks eller maskin, og en form som holder mens håret gror.</p>
+          <a class="kort-lenke" href="tjenester.html#klipp">Se klipp</a>
+        </li>
+        <li class="kort">
+          <h3>Farge</h3>
+          <p>Helfarge, striper eller en mild toning som gir glans.</p>
+          <a class="kort-lenke" href="tjenester.html#farge">Se farge</a>
+        </li>
+        <li class="kort">
+          <h3>Stell</h3>
+          <p>God vask, føn og kur valgt etter hva håret trenger.</p>
+          <a class="kort-lenke" href="tjenester.html#stell">Se stell</a>
+        </li>
+      </ul>
+      <p class="avslutning"><a class="kort-lenke" href="tjenester.html">Se alle tjenester</a></p>
+    </section>
+
+    <section class="seksjon" aria-labelledby="frisorer">
+      <h2 id="frisorer">Frisørene</h2>
+      <ul class="kort-rad">
+        <li class="kort frisor">
+          <div class="portrett">[FOTO]</div>
+          <h3>Signe</h3>
+        </li>
+        <li class="kort frisor">
+          <div class="portrett">[FOTO]</div>
+          <h3>Eirik</h3>
+        </li>
+        <li class="kort frisor">
+          <div class="portrett">[FOTO]</div>
+          <h3>Nora</h3>
+        </li>
+      </ul>
+    </section>
+
+    <section class="seksjon" aria-labelledby="finn-oss">
+      <h2 id="finn-oss">Slik finner du oss</h2>
+      <div class="finn">
+        <div class="kart" role="img" aria-label="Plassholder for kart">
+          <span>[KART]</span>
+        </div>
+        <dl class="info">
+          <dt>Adresse</dt>
+          <dd>[ADRESSE]</dd>
+          <dt>Åpningstider</dt>
+          <dd>[ÅPNINGSTIDER]</dd>
+        </dl>
+      </div>
     </section>
   </main>
 
