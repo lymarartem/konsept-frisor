@@ -7,6 +7,7 @@
   <meta name="description" content="Timebestilling hos den fiktive salongen Messing &amp; Mose.">
   <link rel="stylesheet" href="css/styles.css">
   <script src="js/main.js" defer></script>
+  <script src="js/booking.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#innhold">Hopp til innholdet</a>
@@ -25,14 +26,74 @@
   </header>
 
   <main id="innhold" tabindex="-1">
-    <section class="seksjon delt">
-      <div>
-        <p class="stikktittel">Sett av en stund</p>
-        <h1>Bestill time</h1>
-        <p class="ingress">Timebestillingen er ikke klar ennå.</p>
-        <p><a href="tjenester.html">Se tjenestene i mellomtiden</a></p>
-      </div>
-      <div class="foto">[FOTO]</div>
+    <section class="seksjon">
+      <p class="stikktittel">Sett av en stund</p>
+      <h1>Bestill time</h1>
+      <p class="ingress">Velg tjeneste, frisør og tidspunkt.</p>
+      <p>Skjemaet er en demo: ingenting blir sendt eller lagret. Alle felt må fylles ut.</p>
+      <noscript><p>Slå på JavaScript for å prøve skjemaet.</p></noscript>
+
+      <form class="skjema" data-demo data-booking>
+        <label for="tjeneste">Tjeneste</label>
+        <select id="tjeneste" required aria-describedby="tjeneste-feil">
+          <option value="">Velg tjeneste</option>
+          <optgroup label="Klipp">
+            <option>Klipp med saks</option>
+            <option>Maskinklipp</option>
+            <option>Langt hår</option>
+          </optgroup>
+          <optgroup label="Skjegg og barbering">
+            <option>Skjeggtrim</option>
+            <option>Barbering med kniv</option>
+            <option>Klipp og skjegg</option>
+          </optgroup>
+          <optgroup label="Farge">
+            <option>Helfarge</option>
+            <option>Striper</option>
+            <option>Toning</option>
+          </optgroup>
+          <optgroup label="Stell">
+            <option>Vask og føn</option>
+            <option>Hårkur</option>
+          </optgroup>
+        </select>
+        <p class="feil" id="tjeneste-feil"></p>
+
+        <label for="frisor">Frisør</label>
+        <select id="frisor" required aria-describedby="frisor-feil">
+          <option>Hvem som helst</option>
+          <option>Signe</option>
+          <option>Eirik</option>
+          <option>Nora</option>
+        </select>
+        <p class="feil" id="frisor-feil"></p>
+
+        <label for="dato">Dato</label>
+        <input id="dato" type="date" required aria-describedby="dato-feil">
+        <p class="feil" id="dato-feil"></p>
+
+        <label for="tid">Klokkeslett</label>
+        <input id="tid" type="time" required aria-describedby="tid-feil">
+        <p class="feil" id="tid-feil"></p>
+
+        <label for="kundenavn">Navn</label>
+        <input id="kundenavn" type="text" autocomplete="name" required aria-describedby="kundenavn-feil">
+        <p class="feil" id="kundenavn-feil"></p>
+
+        <label for="telefon">Telefon</label>
+        <p class="hjelp" id="telefon-hjelp">Norsk nummer med 8 sifre.</p>
+        <input id="telefon" type="tel" autocomplete="tel" required aria-describedby="telefon-hjelp telefon-feil">
+        <p class="feil" id="telefon-feil"></p>
+
+        <label class="samtykke" for="samtykke">
+          <input id="samtykke" type="checkbox" required aria-describedby="samtykke-feil">
+          <span>Jeg samtykker til at opplysningene brukes til denne demo-bestillingen.</span>
+        </label>
+        <p class="feil" id="samtykke-feil"></p>
+
+        <button class="knapp" type="submit" disabled>Bestill time</button>
+        <p role="status" data-demo-svar></p>
+      </form>
     </section>
   </main>
 

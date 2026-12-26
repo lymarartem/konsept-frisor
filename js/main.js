@@ -21,7 +21,8 @@ function settOppMeny(dokument) {
 
 // Demoskjema: sender ingenting. Knappen er av til skriptet kan stoppe innsendingen.
 function settOppDemoSkjema(dokument) {
-  const skjema = dokument.querySelector("form[data-demo]");
+  // Bestillingsskjemaet har sin egen håndtering i booking.js.
+  const skjema = dokument.querySelector("form[data-demo]:not([data-booking])");
   if (!skjema) return;
   const svar = skjema.querySelector("[data-demo-svar]");
 
