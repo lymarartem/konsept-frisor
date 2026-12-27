@@ -19,7 +19,8 @@ const engelske = par.map(([, en]) => en);
 const lenke = (fra, til) => path.posix.relative(path.posix.dirname(fra), til);
 
 test("språk: hver norske side har et EN-par", () => {
-  const norske = fs.readdirSync(rot).filter((f) => f.endsWith(".html"));
+  // 404.html er tospråklig (NO + EN på samme side), så den har ikke et eget EN-par.
+  const norske = fs.readdirSync(rot).filter((f) => f.endsWith(".html") && f !== "404.html");
   assert.deepEqual(norske.sort(), par.map(([no]) => no).sort());
   for (const en of engelske) assert.ok(fs.existsSync(path.join(rot, en)), en);
 });
