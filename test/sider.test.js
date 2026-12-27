@@ -14,8 +14,9 @@ const htmlI = (mappe) =>
 const sider = [...htmlI("."), ...htmlI("en")];
 const css = les("css/styles.css");
 
-test("alle åtte sider blir kontrollert", () => {
-  assert.equal(sider.length, 8);
+// 8 sider + 404.html (én tospråklig side: GitHub Pages bruker bare 404.html i roten).
+test("alle ni sider blir kontrollert", () => {
+  assert.equal(sider.length, 9);
 });
 
 for (const side of sider) {
