@@ -24,10 +24,10 @@ test("forside: tre tjenestekort med lenker til grupper som finnes", () => {
   }
 });
 
-test("forside: frisørkortene har [FOTO] og navn", () => {
+test("forside: frisørkortene har bilde (eller plassholder) og navn", () => {
   const kort = seksjon("frisorer").match(/<li class="kort frisor">[\s\S]*?<\/li>/g);
   assert.ok(kort.length >= 2 && kort.length <= 3);
-  for (const k of kort) assert.match(k, /\[FOTO\][\s\S]*<h3>[^<]+<\/h3>/);
+  for (const k of kort) assert.match(k, /(?:\[FOTO\]|<img\b[^>]*\balt=")[\s\S]*<h3>[^<]+<\/h3>/);
 });
 
 test("forside: kart, adresse og åpningstider er plassholdere", () => {
