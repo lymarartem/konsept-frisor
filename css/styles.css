@@ -378,16 +378,19 @@ a:hover {
 }
 
 .portrett {
-  display: grid;
   flex: none;
-  place-items: center;
   width: 96px;
   aspect-ratio: 3 / 4;
+  overflow: hidden;
   border: 1px solid var(--messing);
   border-radius: 999px 999px 0 0;
-  background: var(--krem);
-  color: var(--messing-tekst);
-  font-size: 0.875rem;
+}
+
+.portrett img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 /* Slik finner du oss */

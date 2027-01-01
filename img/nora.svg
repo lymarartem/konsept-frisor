@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" width="300" height="400">
+  <!-- Vegg, lys fra venstre og skygge -->
+  <rect width="300" height="400" fill="#1f4a37"/>
+  <rect width="300" height="400" fill="#3f745b" opacity=".5"/>
+  <circle cx="118" cy="170" r="128" fill="#f7e6b8" opacity=".09"/>
+  <path d="M232 0h68v400h-68z" fill="#0d241a" opacity=".25"/>
+  <ellipse cx="172" cy="354" rx="92" ry="10" fill="#0d241a" opacity=".5"/>
+
+  <!-- Hårprøve, lys -->
+  <g transform="translate(86 92)">
+    <path d="M-18 14h36C32 60 6 92 22 132q4 22-14 35q2-25-10-30q-6 20-20 17C-2 112-34 72-18 14z" fill="#c9a961"/>
+    <path d="M-8 18C-18 64 12 96-6 142" stroke="#e3cc92" stroke-width="7" fill="none"/>
+    <path d="M9 18C18 60-2 94 12 138" stroke="#a8853b" stroke-width="7" fill="none"/>
+    <rect x="-22" width="44" height="20" rx="4" fill="#e6dcc6"/>
+  </g>
+
+  <!-- Hårprøve, mørk -->
+  <g transform="translate(144 76)">
+    <path d="M-18 14h36C32 60 6 92 22 132q4 22-14 35q2-25-10-30q-6 20-20 17C-2 112-34 72-18 14z" fill="#6f561d"/>
+    <path d="M-8 18C-18 64 12 96-6 142" stroke="#a8853b" stroke-width="7" fill="none"/>
+    <path d="M9 18C18 60-2 94 12 138" stroke="#4f3d14" stroke-width="7" fill="none"/>
+    <rect x="-22" width="44" height="20" rx="4" fill="#e6dcc6"/>
+  </g>
+
+  <!-- Skål med farge -->
+  <path d="M88 270h160c-2 50-34 78-80 78s-78-28-80-78z" fill="#e6dcc6"/>
+  <path d="M88 270h32c2 36 14 62 36 76c-40-6-66-34-68-76z" fill="#fbf8f0"/>
+  <path d="M248 270h-32c-2 36-14 62-36 76c40-6 66-34 68-76z" fill="#c9b995"/>
+  <ellipse cx="168" cy="270" rx="82" ry="20" fill="#fbf8f0"/>
+  <ellipse cx="168" cy="271" rx="70" ry="13" fill="#4f3d14"/>
+  <path d="M112 272q24-12 56-8q-30 4-40 14z" fill="#6f561d"/>
+
+  <!-- Pensel -->
+  <g transform="translate(236 92) rotate(21)">
+    <path d="M-4 0h8l8 126h-24z" fill="#c9a961"/>
+    <path d="M-4 0h4l-3 126h-9z" fill="#e3cc92"/>
+    <path d="M-19 140h38l-3 44q-16 8-32 0z" fill="#e6dcc6"/>
+    <path d="M-17 164q17 8 34 0l-1 20q-16 8-32 0z" fill="#6f561d"/>
+    <rect x="-21" y="122" width="42" height="22" rx="4" fill="#a8853b"/>
+  </g>
+</svg>
